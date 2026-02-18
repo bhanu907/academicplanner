@@ -31,14 +31,23 @@ function LoginForm() {
     }
   };
 
-  // Google Sign-In (Firebase)
+  // Google Sign-In (Firebase + Backend)
   const handleGoogleLogin = async () => {
     if (googleLoading) return;
     setGoogleLoading(true);
 
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      console.log(result.user);
+
+      const user = result.user;
+
+      // 🔥 Send Google email to backend
+      const res = await axios.post(`${BASE_URL}/api/auth/google`, {
+        email: user.email,
+      });
+
+      localStorage.setItem("token", res.data.token);
+
       navigate("/dashboard");
     } catch (error) {
       console.error(error);
