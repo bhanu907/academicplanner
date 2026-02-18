@@ -9,13 +9,16 @@ export default function QAPage() {
   const [error, setError] = useState("");
   const [openIndex, setOpenIndex] = useState(null);
 
+  // chatbot
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState("");
+
+  // minimize
   const [minimized, setMinimized] = useState(false);
 
   const token = localStorage.getItem("token");
 
-  // LOAD FILES
+  // ================= LOAD FILES =================
   useEffect(() => {
     fetch(`${API}/api/files`, {
       headers: { Authorization: token },
@@ -25,7 +28,7 @@ export default function QAPage() {
       .catch(() => setFiles([]));
   }, [token]);
 
-  // LOAD CHAT HISTORY
+  // ================= LOAD CHAT HISTORY =================
   useEffect(() => {
     fetch(`${API}/api/chat`, {
       headers: { Authorization: token },
@@ -54,10 +57,12 @@ export default function QAPage() {
     }
   };
 
+  // ================= ASK DOUBT =================
   const askDoubt = async () => {
     if (!question.trim()) return;
 
     const userMsg = { sender: "user", text: question };
+
     setMessages((prev) => [...prev, userMsg]);
 
     await fetch(`${API}/api/chat`, {
@@ -101,6 +106,7 @@ export default function QAPage() {
       });
     } catch {
       const botMsg = { sender: "bot", text: "Server error" };
+
       setMessages((prev) => [...prev, botMsg]);
 
       await fetch(`${API}/api/chat`, {
@@ -157,7 +163,105 @@ export default function QAPage() {
         </div>
       ))}
 
-      {/* Chat UI remains same */}
+      {/* ================= CHATBOT ================= */}
+
+      {minimized ? (
+        <div
+          onClick={() => setMinimized(false)}
+          style={{
+            position: "fixed",
+            right: "20px",
+            bottom: "20px",
+            background: "#4CAF50",
+            color: "white",
+            padding: "10px 15px",
+            borderRadius: "20px",
+            cursor: "pointer",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
+          }}
+        >
+          💬 Open AI
+        </div>
+      ) : (
+        <div
+          style={{
+            position: "fixed",
+            right: "20px",
+            bottom: "20px",
+            width: "350px",
+            height: "450px",
+            background: "white",
+            border: "1px solid #ccc",
+            borderRadius: "10px",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div
+            style={{
+              padding: "10px",
+              background: "#4CAF50",
+              color: "white",
+              borderTopLeftRadius: "10px",
+              borderTopRightRadius: "10px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <span>💬 AI Assistant</span>
+
+            <button
+              onClick={() => setMinimized(true)}
+              style={{
+                background: "white",
+                color: "#4CAF50",
+                border: "none",
+                padding: "2px 8px",
+                borderRadius: "5px",
+                cursor: "pointer",
+              }}
+            >
+              –
+            </button>
+          </div>
+
+          <div style={{ flex: 1, padding: "10px", overflowY: "auto" }}>
+            {messages.map((m, i) => (
+              <div
+                key={i}
+                style={{
+                  textAlign: m.sender === "user" ? "right" : "left",
+                  marginBottom: "8px",
+                }}
+              >
+                <span
+                  style={{
+                    background: m.sender === "user" ? "#dcf8c6" : "#eee",
+                    padding: "6px 10px",
+                    borderRadius: "10px",
+                    display: "inline-block",
+                  }}
+                >
+                  {m.text}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", padding: "10px" }}>
+            <input
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Ask doubt..."
+              style={{ flex: 1, padding: "8px" }}
+            />
+            <button onClick={askDoubt} style={{ marginLeft: "5px" }}>
+              Send
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
