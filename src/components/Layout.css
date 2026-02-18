@@ -1,0 +1,303 @@
+/* ================= LAYOUT ================= */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f8fafc;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 240px;
+  height: 100vh;                 /* ✅ FULL HEIGHT */
+  background-color: #1e293b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: relative;
+  z-index: 30;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;                  /* ✅ PUSH LOGOUT DOWN */
+}
+
+.menu a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.menu a:hover {
+  background-color: #334155;
+  color: #fff;
+}
+
+/* ✅ LOGOUT FIXED AT BOTTOM */
+.logout {
+  background-color: #ef4444;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: auto;              /* ✅ IMPORTANT */
+}
+
+/* ================= MAIN ================= */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+  height: 56px;
+  background-color: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+  z-index: 20;
+}
+
+/* Icons container */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 30;
+}
+
+/* Icons */
+.icon {
+  font-size: 22px;
+  color: #1e293b;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+/* ================= CONTENT ================= */
+.content {
+  padding: 24px;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  margin-top: 56px;              /* ✅ FIX TOPBAR OVERLAP */
+}
+
+/* ================= TABLES ================= */
+.content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 24px;
+  background-color: #fff;
+}
+
+.content table th,
+.content table td {
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.content table th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* ================= NOTIFICATION DROPDOWN ================= */
+.notification-dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  width: 230px;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.notification-dropdown p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #334155;
+}
+
+/* ================= BADGE ================= */
+.notification-badge {
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+/* ================= CLEAR BUTTON ================= */
+.clear-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.clear-btn:hover {
+  background: #dc2626;
+}
+/* ================= RESPONSIVE ================= */
+/* ===== THEME ===== */
+body.light {
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --card: #ffffff;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu a {
+  color: #cbd5e1;
+  padding: 8px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #334155;
+}
+
+.logout {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 56px;
+  background: var(--card);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.icons {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.icon {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* DROPDOWN */
+.notification-dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: var(--card);
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 180px;
+  z-index: 1000;
+}
+
+.notification-dropdown p {
+  cursor: pointer;
+  padding: 6px;
+}
+
+.notification-dropdown p:hover {
+  background: #e5e7eb;
+}
+
+/* CONTENT */
+.content {
+  padding: 24px;
+}
+
+/* BADGE */
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: 30px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* CLEAR BUTTON */
+.clear-btn {
+  width: 100%;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}

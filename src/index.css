@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+.card {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 800px;
+}
+
+.left {
+  flex: 1;
+  background: #eef3ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.left img {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+.left h2 {
+  color: #1a56db;
+}
+
+.right {
+  flex: 1;
+  padding: 40px;
+}
+
+.right h2 {
+  margin-bottom: 20px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.btn {
+  width: 100%;
+  background: #1a56db;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.google-btn img {
+  width: 20px;
+  margin-right: 10px;
+}
+:root {
+  --card: #ffffff;
+  background-color: #f5f5f5;
+  color: #000;
+}
+
+[data-theme="dark"] {
+  --card: #1e1e1e;
+  background-color: #121212;
+  color: #ffffff;
+}

@@ -1,0 +1,5 @@
+node_modules
+build
+.env
+smart-academic-planner-backend/node_modules
+smart-academic-planner-backend/.env
